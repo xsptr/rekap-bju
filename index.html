@@ -1,1 +1,95 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rekap Ujian | UT Bandung</title><link rel="stylesheet" href="style.css"><script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script><script defer src="app.js"></script></head><body><header><div class="shell brand"><div class="logo">UT</div><div>UT BANDUNG<small>Administrasi Ujian</small></div></div></header><main class="shell"><div class="intro"><span class="eyebrow">PENGELOLAAN DATA UJIAN</span><h1>Rekap Ruang & Sesi</h1><p>Hitung otomatis jumlah data jenis ujian 2 berdasarkan ruang, sesi, dan tanggal ujian.</p></div><section class="panel upload" id="drop"><div class="uploadicon">⇧</div><div><h2>Impor data peserta</h2><p>Pilih atau seret file hasil ekspor Excel (.xlsx, .xls).</p><span id="filename" class="muted">Belum ada file dipilih</span></div><label class="button" for="file">Pilih file Excel</label><input type="file" id="file" accept=".xlsx,.xls" hidden></section><p id="message" role="status" aria-live="polite"></p><section class="stats"><article><span>Total data sumber</span><strong id="source">—</strong><small>Sesuai tanggal yang dipilih</small></article><article><span>Jenis ujian 2</span><strong id="total">—</strong><small>Jumlah baris yang memenuhi kriteria</small></article><article><span>Ruang terisi</span><strong id="rooms">—</strong><small>Ruang dengan jenis ujian 2</small></article></section><section class="panel report"><div class="toolbar"><div><h2>Rekapitulasi ujian</h2><p id="subtitle">Unggah file untuk menampilkan rekap.</p></div><div class="actions"><div><label for="date">Tanggal ujian</label><select id="date" disabled><option value="">Semua tanggal</option></select></div><button id="export" disabled>↓ Unduh Excel</button></div></div><div class="tablewrap"><table id="table"><thead><tr><th>Ruang</th><th>Sesi 1</th><th>Sesi 2</th><th>Sesi 3</th><th>Sesi 4</th><th>Sesi 5</th><th>Total</th></tr></thead><tbody><tr><td colspan="7" class="empty">Belum ada data</td></tr></tbody></table></div><div class="foot"><span><i></i> Terdapat data jenis ujian 2</span><span>Penghitungan berdasarkan baris, bukan NIM unik.</span></div></section><footer>Data diproses di browser Anda. Tidak ada data peserta yang dikirim ke server oleh aplikasi.</footer></main></body></html>
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Rekap Ujian | UT Bandung</title>
+		<link rel="stylesheet" href="style.css" />
+		<script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+		<script defer src="app.js"></script>
+	</head>
+	<body>
+		<header>
+			<div class="shell brand">
+				<div class="logo">UT</div>
+				<div>UT BANDUNG<small>Administrasi Ujian</small></div>
+			</div>
+		</header>
+		<main class="shell">
+			<div class="intro">
+				<span class="eyebrow">PENGELOLAAN DATA UJIAN</span>
+				<h1>Rekap Ruang & Sesi</h1>
+				<p>Hitung otomatis jumlah data jenis ujian 2 berdasarkan skema, ruang, sesi, dan tanggal ujian.</p>
+			</div>
+			<section class="panel upload" id="drop">
+				<div class="uploadicon">⇧</div>
+				<div>
+					<h2>Impor data peserta</h2>
+					<p>Pilih atau seret file hasil ekspor Excel (.xlsx, .xls).</p>
+					<span id="filename" class="muted">Belum ada file dipilih</span>
+				</div>
+				<label class="button" for="file">Pilih file Excel</label
+				><input type="file" id="file" accept=".xlsx,.xls" hidden />
+			</section>
+			<p id="message" role="status" aria-live="polite"></p>
+			<section class="stats">
+				<article>
+					<span>Total data sumber</span><strong id="source">—</strong><small>Sesuai tanggal dan skema yang dipilih</small>
+				</article>
+				<article>
+					<span>Jenis ujian 2</span><strong id="total">—</strong><small>Jumlah baris yang memenuhi kriteria</small>
+				</article>
+				<article>
+					<span>Ruang terisi</span><strong id="rooms">—</strong><small>Ruang dengan jenis ujian 2</small>
+				</article>
+			</section>
+			<section class="panel report">
+				<div class="toolbar">
+					<div>
+						<h2>Rekapitulasi ujian</h2>
+						<p id="subtitle">Unggah file untuk menampilkan rekap.</p>
+					</div>
+					<div class="actions">
+						<div>
+							<label for="scheme">Skema ujian</label>
+							<select id="scheme" disabled>
+								<option value="">Semua skema</option>
+							</select>
+						</div>
+						<div>
+							<label for="date">Tanggal ujian</label
+							><select id="date" disabled>
+								<option value="">Semua tanggal</option>
+							</select>
+						</div>
+						<button id="export" disabled>↓ Unduh Excel</button>
+					</div>
+				</div>
+				<div class="tablewrap">
+					<table id="table">
+						<thead>
+							<tr>
+								<th>Ruang</th>
+								<th>Sesi 1</th>
+								<th>Sesi 2</th>
+								<th>Sesi 3</th>
+								<th>Sesi 4</th>
+								<th>Sesi 5</th>
+								<th>Total</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td colspan="7" class="empty">Belum ada data</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="foot">
+					<span><i></i> Terdapat data jenis ujian 2</span><span>Penghitungan berdasarkan baris, bukan NIM unik.</span>
+				</div>
+			</section>
+			<footer>Data diproses di browser Anda. Tidak ada data peserta yang dikirim ke server oleh aplikasi.</footer>
+		</main>
+	</body>
+</html>
